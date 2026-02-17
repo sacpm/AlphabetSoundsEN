@@ -1,0 +1,41 @@
+/* ===== Letter Grid ===== */
+.letter-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 12px;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .letter-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .letter-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 0 0.75rem 2rem;
+  }
+
+  .letter-tile__letter {
+    font-size: 2.2rem;
+  }
+
+  .letter-tile__word {
+    font-size: 0.55rem;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 360px) {
+  .letter-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

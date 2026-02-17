@@ -1,35 +1,33 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useSpeechSynthesis } from './hooks/useSpeechSynthesis';
+import { ALPHABET_DATA, buildSpeechContent } from './data/alphabet';
+import { Robot } from './components/Robot/Robot';
+import { LetterGrid } from './components/LetterGrid/LetterGrid';
+import type { LetterEntry } from './types';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const speech = useSpeechSynthesis();
+
+  const handleTileClick = (entry: LetterEntry) => {
+    if (speech.activeKey === entry.id) {
+      speech.stop();
+    } else {
+      speech.speak(buildSpeechContent(entry), entry.id);
+    }
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="app">
+      <Robot isSpeaking={speech.playbackState === 'playing'} />
+      <h1 className="app__title">Walter's Alphabet Sounds</h1>
+      <p className="app__subtitle">Tap a letter to hear its sound!</p>
+      <LetterGrid
+        letters={ALPHABET_DATA}
+        activeKey={speech.activeKey}
+        onTileClick={handleTileClick}
+      />
+    </div>
+  );
 }
 
-export default App
+export default App;
